@@ -1,0 +1,142 @@
+/* Reset básico */
+    body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0089d8;
+    color: #070303;
+    }
+
+
+header {
+    background-color: var(--cor-primaria);
+    color: rgb(29, 31, 32);
+    padding: 1rem 0;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-family: var(--fonte-secundaria);
+}
+
+nav ul {
+    padding: 0;
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+nav ul li a {
+    color: rgb(34, 28, 28);
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: var(--cor-secundaria);
+}
+
+footer {
+    background-color: var(--cor-secundaria);
+    color: white;
+    text-align: center;
+    padding: 1rem 0;
+    margin-top: 2rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    text-align: center;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #000000;
+    color: #149bb3;
+  }
+  
+  /* Cabeçalho */
+  header {
+    background-color: #2c2c2c;
+    color: #0657a3;
+    padding: 20px;
+    text-align: center;
+  }
+  
+  nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  
+  nav ul li {
+    margin: 0 15px;
+  }
+  
+  nav ul li a {
+    color: #0e0b0b;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  
+  nav ul li a:hover {
+    text-decoration: underline;
+  }
+  
+  /* Banner */
+  .banner {
+    background-color: #00c0b6;
+    padding: 30px;
+    text-align: center;
+  }
+  
+  .banner h2 {
+    font-size: 2em;
+    margin-bottom: 15px;
+  }
+  
+  .banner p {
+    max-width: 800px;
+    margin: auto;
+    line-height: 1.6;
+    font-size: 1.1em;
+  }
+  
+  /* Produtos */
+  .produtos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 30px;
+  }
+  
+  .produto {
+    background-color: #dbdf0b;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(26, 24, 24, 0.1);
+    padding: 15px;
+    width: 250px;
+    text-align: center;
+  }
+  
+  .produto img {
+    width: 100%;
+    border-radius: 8px;
+  }
+  
+  .produto h3 {
+    margin: 10px 0;
+  }
+  
+  .produto p {
+    font-weight: bold;
+    color: #00b5d4;
+  }
+  
