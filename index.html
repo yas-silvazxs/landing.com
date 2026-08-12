@@ -3,44 +3,183 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>burguer x - O Melhor burguer do momento</title>
-    <link rel="stylesheet" href="bx.css">
+    <title>Yasmin Barber | Estilo e Tradição</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <header>
-        <div class="container">
-            <h1>burguer X</h1>
-            <p>Sabor que conquista!</p>
+
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-scissors"></i>
+            <span>Yasmin Barber</span>
         </div>
+        <nav>
+            <ul>
+                <li><a href="#home" class="nav-link active">Início</a></li>
+                <li><a href="#cortes" class="nav-link">Cabelo</a></li>
+                <li><a href="#barba-sobrancelha" class="nav-link">Barba & Face</a></li>
+                <li><a href="#quimicas" class="nav-link">Químicas</a></li>
+                <li><a href="#agendamento" class="btn-primary">Agendar Horário</a></li>
+                <li>
+                    <button id="theme-toggle" class="btn-theme-toggle" aria-label="Alternar Tema">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </li>
+            </ul>
+        </nav>
     </header>
 
-    <nav>
-        <div class="container">
-            <a href="index.html">Início</a>
-            <a href="indexx.html">cardapio</a>
-            <a href="indexxx.html">Contato</a>
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Yasmin Barber</h1>
+            <p>Seu estilo renovado com a precisão e o respeito que você merece.</p>
+            <a href="#agendamento" class="btn-gold">Agendar Agora</a>
         </div>
-    </nav>
+    </section>
 
-    <div class="container">
-        <section class="hero">
-            <img src="logo.jpeg" alt="Burguer x">
-            <h2>Bem-vindo à burguer x</h2>
-            <p>Prepare-se para uma explosão de sabores com nossos hambúrgueres artesanais, feitos com os ingredientes mais frescos e selecionados.</p>
-            <p>Venha experimentar o verdadeiro sabor de um hambúrguer feito com paixão!</p>
-        </section>
+    <section id="cortes" class="page-section">
+        <div class="section-title">
+            <h2>Cortes de Cabelo</h2>
+            <p>Técnica, estilo e acabamento impecável</p>
+        </div>
+        <div class="cards-container">
+            <div class="card">
+                <i class="fa-solid fa-user-ninja card-icon"></i>
+                <h3>Corte Normal</h3>
+                <p>Corte tradicional ou moderno feito na tesoura e máquina.</p>
+                <span class="price">R$ 18,00</span>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-razor card-icon"></i>
+                <h3>Corte Navalhado</h3>
+                <p>Degradê perfeito terminado na navalha para máxima precisão.</p>
+                <span class="price">R$ 20,00</span>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-crop-simple card-icon"></i>
+                <h3>Pezinho</h3>
+                <p>Alinhamento dos contornos do cabelo na navalha.</p>
+                <span class="price">R$ 10,00</span>
+            </div>
+        </div>
+    </section>
 
+    <section id="barba-sobrancelha" class="page-section bg-darker">
+        <div class="section-title">
+            <h2>Barba, Bigode & Sobrancelha</h2>
+            <p>Cuidados faciais completos para alinhar seu visual</p>
+        </div>
+        <div class="cards-container">
+            <div class="card">
+                <i class="fa-solid fa-eye card-icon"></i>
+                <h3>Sobrancelha</h3>
+                <p>Design e alinhamento de sobrancelhas na navalha.</p>
+                <span class="price">R$ 5,00</span>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-user-astronaut card-icon"></i>
+                <h3>Barba</h3>
+                <p>Barba desenhada com toalha quente e finalização com balm.</p>
+                <span class="price">R$ 20,00</span>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-mustache card-icon"></i>
+                <h3>Bigode</h3>
+                <p>Ajuste e alinhamento focado na região do bigode.</p>
+                <span class="price">R$ 10,00</span>
+            </div>
+        </div>
+    </section>
 
-        <section class="about">
-            <h3>Sobre Nós</h3>
-            <p>Nascemos do amor por hambúrgueres e da vontade de oferecer uma experiência gastronômica única. Cada sanduíche é preparado na hora, com pães frescos, carnes suculentas e combinações de ingredientes que vão te surpreender.</p>
-        </section>
-    </div>
+    <section id="quimicas" class="page-section">
+        <div class="section-title">
+            <h2>Químicas & Coloração</h2>
+            <p>Transformações e realce de cor para o seu cabelo</p>
+        </div>
+        <div class="cards-container">
+            <div class="card">
+                <i class="fa-solid fa-bolt card-icon"></i>
+                <h3>Luzes</h3>
+                <p>Mechas alinhadas para iluminação moderna do cabelo.</p>
+                <span class="price">R$ 100,00</span>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-snowflake card-icon"></i>
+                <h3>Platinado</h3>
+                <p>Descoloração total com tom nevado/platinado de alto impacto.</p>
+                <span class="price">R$ 130,00</span>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-paint-roller card-icon"></i>
+                <h3>Pigmentação Preta</h3>
+                <p>Cobertura de fios brancos e realce da cor natural.</p>
+                <span class="price">R$ 35,00</span>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-wand-magic-sparkles card-icon"></i>
+                <h3>Pigmentação Colorida</h3>
+                <p>Aplicação de cores fantasia (vermelho, azul, etc).</p>
+                <span class="price">R$ 45,00</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="agendamento" class="page-section bg-darker">
+        <div class="section-title">
+            <h2>Agende seu Horário</h2>
+            <p>Escolha o serviço e envie direto para o nosso WhatsApp</p>
+        </div>
+        <div class="booking-wrapper">
+            <form id="booking-form" class="booking-form">
+                <div class="input-group">
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" required placeholder="Digite seu nome">
+                </div>
+
+                <div class="input-group">
+                    <label for="servico">Selecione o Serviço</label>
+                    <select id="servico" required>
+                        <option value="" disabled selected>Escolha uma opção...</option>
+                        <optgroup label="Cabelo">
+                            <option value="Corte Normal (R$18,00)">Corte Normal - R$ 18,00</option>
+                            <option value="Corte Navalhado (R$20,00)">Corte Navalhado - R$ 20,00</option>
+                            <option value="Pezinho (R$10,00)">Pezinho - R$ 10,00</option>
+                        </optgroup>
+                        <optgroup label="Barba & Face">
+                            <option value="Sobrancelha (R$5,00)">Sobrancelha - R$ 5,00</option>
+                            <option value="Barba (R$20,00)">Barba - R$ 20,00</option>
+                            <option value="Bigode (R$10,00)">Bigode - R$ 10,00</option>
+                        </optgroup>
+                        <optgroup label="Químicas">
+                            <option value="Luzes (R$100,00)">Luzes - R$ 100,00</option>
+                            <option value="Platinado (R$130,00)">Platinado - R$ 130,00</option>
+                            <option value="Pigmentação Preta (R$35,00)">Pigmentação Preta - R$ 35,00</option>
+                            <option value="Pigmentação Colorida (R$45,00)">Pigmentação Colorida - R$ 45,00</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="data">Data</label>
+                        <input type="date" id="data" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="hora">Horário</label>
+                        <input type="time" id="hora" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-gold block">Confirmar Agendamento</button>
+            </form>
+        </div>
+    </section>
 
     <footer>
-        <div class="container">
-            <p>&copy; 2025 burguer x, o melhor burguer do momento.</p>
-        </div>
+        <p>&copy; 2026 Yasmin Barber. Todos os direitos reservados.</p>
     </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
