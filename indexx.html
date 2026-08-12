@@ -1,53 +1,95 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nossos burguer - burguer x </title>
-    <link rel="stylesheet" href="bx.css">
-</head>
-<body>
-    <header>
-        <div class="container">
-            <h1>burguer X</h1>
-            <p>o melhor do momento</p>
-        </div>
-    </header>
+document.addEventListener("DOMContentLoaded", () => {
+    // ----------------------------------------------------
+    // 1. ALTERNÂNCIA DE TEMA (MODO ESCURO / MODO CLARO)
+    // ----------------------------------------------------
+    const themeToggleBtn = document.getElementById("theme-toggle");
+    const themeIcon = themeToggleBtn ? themeToggleBtn.querySelector("i") : null;
 
-    <nav>
-        <div class="container">
-            <a href="index.html">Início</a>
-            <a href="indexx.html">cardapio</a>
-            <a href="indexxx.html">Contato</a>
-        </div>
-    </nav>
+    // Recupera a preferência do usuário salva no navegador
+    const savedTheme = localStorage.getItem("theme");
 
-    <div class="container">
-        <h2>Conheça Nossos Deliciosos burguinho</h2>
-        <div class="menu-grid">
-            <div class="menu-item">
-                <img src="imagess.jpeg" alt="Classic Burger">
-                <h3>Classic Burger</h3>
-                <p>Carne suculenta, queijo cheddar derretido, alface crocante, tomate fresco e nosso molho secreto em um pão brioche.</p>
-                <p><strong>R$ 25,00</s>
-                <div  class="menu-item">
-                <img src="images.jpeg" alt="Bacon Cheeseburger">
-                <h3>Bacon Cheeseburger</h3>
-                <p>Nosso Classic Burger turbinado com fatias crocantes de bacon defumado, cheddar, salada carnes.</p>
-                <p><strong>R$ 30,00</strong></p>
-            </div>
+    if (savedTheme === "light") {
+        document.body.classList.add("light-mode");
+        if (themeIcon) {
+            themeIcon.classList.remove("fa-moon");
+            themeIcon.classList.add("fa-sun");
+        }
+    }
 
-            <div class="menu-item">
-                <img src="bxb.jpeg" alt="Veggie Burger">
-                <h3>Veggie Burger</h3>
-                <p>Hambúrguer turbinado de carne cheddar e bacon e uma saladinha.</p>
-                <p><strong>R$ 28,00</strong></p>
-    </div>
+    // Clique no botão de troca de tema
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener("click", () => {
+            document.body.classList.toggle("light-mode");
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 Hambúrgueria Delícia. Todos os direitos reservados.</p>
-        </div>
-    </footer>
-</body>
-</html>
+            const isLightMode = document.body.classList.contains("light-mode");
+
+            // Atualiza o ícone
+            if (themeIcon) {
+                if (isLightMode) {
+                    themeIcon.classList.remove("fa-moon");
+                    themeIcon.classList.add("fa-sun");
+                } else {
+                    themeIcon.classList.remove("fa-sun");
+                    themeIcon.classList.add("fa-moon");
+                }
+            }
+
+            // Salva no LocalStorage
+            localStorage.setItem("theme", isLightMode ? "light" : "dark");
+        });
+    }
+
+    // ----------------------------------------------------
+    // 2. FORMULÁRIO DE AGENDAMENTO (WHATSAPP)
+    // ----------------------------------------------------
+    const bookingForm = document.getElementById("booking-form");
+
+    if (bookingForm) {
+        bookingForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const nome = document.getElementById("nome").value;
+            const servico = document.getElementById("servico").value;
+            const data = document.getElementById("data").value;
+            const hora = document.getElementById("hora").value;
+
+            // Formatar data para DD/MM/AAAA
+            const dataFormatada = data.split("-").reverse().join("/");
+
+            // Digite o número do WhatsApp com DDD (Ex: 5511999999999)
+            const numeroWhatsApp = "5500000000000"; 
+
+            const mensagem = `Olá, Yasmin Barber! Gostaria de agendar um horário.%0A%0A` +
+                `*Nome:* ${encodeURIComponent(nome)}%0A` +
+                `*Serviço:* ${encodeURIComponent(servico)}%0A` +
+                `*Data:* ${dataFormatada}%0A` +
+                `*Horário:* ${hora}`;
+
+            window.open(`https://wa.me/${numeroWhatsApp}?text=${mensagem}`, "_blank");
+        });
+    }
+
+    // ----------------------------------------------------
+    // 3. DESTAQUE AUTOMÁTICO DO MENU AO ROLAR
+    // ----------------------------------------------------
+    const sections = document.querySelectorAll(".page-section, .hero");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    window.addEventListener("scroll", () => {
+        let currentSection = "";
+
+        sections.forEach((section) => {
+            const sectionTop = section.offsetTop;
+            if (window.pageYOffset >= sectionTop - 150) {
+                currentSection = section.getAttribute("id");
+            }
+        });
+
+        navLinks.forEach((link) => {
+            link.classList.remove("active");
+            if (link.getAttribute("href").includes(currentSection)) {
+                link.classList.add("active");
+            }
+        });
+    });
+});
